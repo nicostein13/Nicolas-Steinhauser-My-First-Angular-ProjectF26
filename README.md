@@ -35,3 +35,7 @@ I converted every route except the landing page loadComponent with a dynamic imp
 It threw an error, because id is an input.required() and Angular has not set the input values yet when the constructor runs.
 
 Clicking the back browser back button, the pokemon button and the Add Button all caused ngOnDestroy to run. This means that the router destroys a component when the user leaves it and creates a new instance when the user returns to it, instead of keeping the old page alive.
+
+## localStorage
+
+I stored the ids and name of the Pokemon that the user saves and also the last searched term of the user. Passwords should never be stored in localStorage, because any script on the page could read it.
