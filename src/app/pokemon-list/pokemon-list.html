@@ -4,6 +4,10 @@
   <p class="error">{{ error() }}</p>
 }@else{
 <div class="container">
+  <input class="search" type="search"
+         placeholder="Search Pokémon"
+         [value]="preferences.searchTerm()"
+         (input)="onSearch($event)" />
 @for (pokemon of pokemonList(); track pokemon.id; let isEven = $even, total = $count;){
   @if($first){
     <h2 class="count">Showing {{ $count }} Pokemon</h2>

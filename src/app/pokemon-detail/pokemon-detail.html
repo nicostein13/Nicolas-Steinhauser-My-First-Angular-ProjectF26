@@ -1,5 +1,36 @@
 @if (pokemon(); as p){
-  <h2>{{ p.name }}</h2>
+  <h2>{{ p.name | titlecase }}</h2>
+  <img src="{{ p.image }}" width="120" height="120">
+  <p>Passive: {{ p.passive | slice:0:20 | titlecase }}</p>
+
+  @if(p.secondaryType){
+    <p>Types: {{ p.primaryType | typeLabel }}, {{ p.secondaryType | typeLabel}}</p>
+  }@else{
+    <p>Type: {{ p.primaryType | typeLabel }}</p>
+  }
+  <p>Region: {{ p.region }}</p>
+  <p>Height: {{ p.height | number:'1.0-1' }}m</p>
+  <p>Weight: {{ p.weight | number:'1.0-1' }}kg</p>
+
+  @switch (p.status){
+    @case ('active') {
+      <span class="active">{{  p.status | statusLabel: 'short' | uppercase}}</span>
+    }
+    @case ('inactive') {
+      <span class="inactive"> {{ p.status | statusLabel: 'short' | uppercase }}</span>
+    }
+    @case ('not usable') {
+      <span class="notusable">Not Usable</span>
+    }
+    @default{
+      <span class="defaultstatus">Other</span>
+    }
+  }
+
+  <button type="button" (click)="saved.toggle(p.id)">
+    {{ saved.isSaved(p.id) ? 'Unsave' : 'Save' }}
+  </button>
 } @else{
   <p> Loading... </p>
 }
+

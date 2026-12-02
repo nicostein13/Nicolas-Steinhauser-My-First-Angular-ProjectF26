@@ -1,0 +1,6 @@
+<h2>Saved</h2>
+@for (p of savedPokemon(); track p.id) {
+  <p><a [routerLink]="['/pokemon', p.id]">{{ p.name | titlecase }}</a></p>
+} @empty {
+  <p>Nothing saved yet. Open a Pokémon and press Save.</p>
+}

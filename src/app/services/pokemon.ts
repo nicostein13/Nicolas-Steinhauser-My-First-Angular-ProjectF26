@@ -5,6 +5,7 @@ import { PokemonEvent } from '../pokemon-event';
 import {POKEMON_CONFIG} from '../config/pokemon-config';
 import { HttpClient } from '@angular/common/http';
 import { forkJoin, switchMap, map } from 'rxjs';
+import {Preferences} from './preferences';
 
 
 export interface PokemonListResponse {
@@ -29,6 +30,7 @@ export class PokemonService {
 
   private config = inject(POKEMON_CONFIG);
   private http = inject(HttpClient);
+  private preferences = inject(Preferences);
   error = signal<string | null>(null);
   isLoading = signal(false);
 
@@ -57,7 +59,7 @@ export class PokemonService {
 
   selectedStatus = signal<string>(this.config.defaultCategory);
 
-  pokemonWithActive = computed(()=> {
+  pokemonWithActive = computed(() => {
     const status = this.selectedStatus();
     if (status === 'all') {
       return this.pokemon();

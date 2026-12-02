@@ -1,13 +1,30 @@
 import { Component, inject, computed, input } from '@angular/core';
 import { PokemonService } from '../services/pokemon';
+import {Confirm} from '../directives/confirm';
+import {DecimalPipe, SlicePipe, TitleCasePipe, UpperCasePipe} from '@angular/common';
+import {Highlight} from '../directives/highlight';
+import {StatusLabelPipe} from '../pipes/status-label-pipe';
+import {TypeLabelPipe} from '../pipes/type-label-pipe';
+import {Saved} from '../services/saved';
 
 @Component({
-  imports: [],
+  imports: [
+    Confirm,
+    DecimalPipe,
+    Highlight,
+    SlicePipe,
+    StatusLabelPipe,
+    TitleCasePipe,
+    TypeLabelPipe,
+    UpperCasePipe
+  ],
   selector: 'app-pokemon-detail',
   styleUrl: './pokemon-detail.css',
   templateUrl: './pokemon-detail.html',
 })
 export class PokemonDetail {
+
+  protected saved = inject(Saved);
 
   id = input.required<string>();
 

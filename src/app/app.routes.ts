@@ -17,5 +17,9 @@ export const routes: Routes = [
   {
     path: 'pokemon/edit/:id',
       loadComponent: () =>
-      import('./pokemon-form/pokemon-form').then(m => m.PokemonForm)}
+      import('./pokemon-form/pokemon-form').then(m => m.PokemonForm)},
+  {
+    path: 'saved',
+    loadComponent: () => import('./saved-list/saved-list').then(m => m.SavedList),
+  },
 ];
