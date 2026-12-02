@@ -12,6 +12,9 @@ import {Confirm} from '../directives/confirm';
 @Component({
   imports: [RouterLink, Highlight, TitleCasePipe, UpperCasePipe, SlicePipe, DecimalPipe, StatusLabelPipe, TypeLabelPipe, Confirm],
   selector: 'app-pokemon-list-item',
+  hostDirectives: [
+    { directive: Highlight, inputs: ['appHighlight: highlightColor'] },
+  ],
   styleUrl: './pokemon-list-item.css',
   templateUrl: './pokemon-list-item.html',
 })

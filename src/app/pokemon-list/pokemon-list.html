@@ -14,6 +14,7 @@
   }
   <app-pokemon-list-item
     [pokemon]="pokemon"
+    highlightColor="#1F2937"
     (remove)="onRemove($event)"
     [class.even-row]="isEven"
     [class.odd-row]="!isEven"
