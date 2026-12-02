@@ -6,9 +6,10 @@ import {PokemonService} from '../services/pokemon';
 import {DecimalPipe, SlicePipe, TitleCasePipe, UpperCasePipe} from '@angular/common';
 import {StatusLabelPipe} from '../pipes/status-label-pipe';
 import {TypeLabelPipe} from '../pipes/type-label-pipe';
+import { Highlight } from '../directives/highlight';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, UpperCasePipe, SlicePipe, DecimalPipe, StatusLabelPipe, TypeLabelPipe],
+  imports: [RouterLink, Highlight, TitleCasePipe, UpperCasePipe, SlicePipe, DecimalPipe, StatusLabelPipe, TypeLabelPipe],
   selector: 'app-pokemon-list-item',
   styleUrl: './pokemon-list-item.css',
   templateUrl: './pokemon-list-item.html',

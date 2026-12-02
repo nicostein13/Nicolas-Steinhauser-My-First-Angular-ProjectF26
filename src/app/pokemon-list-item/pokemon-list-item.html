@@ -1,7 +1,7 @@
-<div class="pokemon-card">
+<div class="pokemon-card" appHighlight>
 
   <a [routerLink]="['/pokemon', pokemon().id]">
-    {{ pokemon().name | titlecase }}
+   <p appHighlight="#D6E4FF">{{ pokemon().name | titlecase }}</p>
   </a>
   <img src="{{ pokemon().image }}" width="120" height="120">
   <p>Passive: {{ pokemon().passive | slice:0:20 | titlecase }}</p>
