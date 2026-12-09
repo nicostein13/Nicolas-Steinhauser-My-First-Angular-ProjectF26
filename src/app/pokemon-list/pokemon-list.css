@@ -1,15 +1,17 @@
 .container{
-  align-content: flex-start;
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
+width: 100%
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 }
 
 .even-row{
-  background-color: lightslategrey;
+  background-color: var(--mat-sys-background);
 }
 .odd-row{
-  background-color: darkgray;
+  background-color: var(--mat-sys-background);
 }
 
 .first-card{

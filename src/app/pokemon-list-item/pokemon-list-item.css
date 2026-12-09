@@ -19,7 +19,8 @@
 }
 
 :host {
-  display: block;
+  display: flex;
+  justify-content: center;
 }
 
 mat-card-header{

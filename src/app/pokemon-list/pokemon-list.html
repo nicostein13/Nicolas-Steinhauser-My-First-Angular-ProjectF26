@@ -8,10 +8,12 @@
          placeholder="Search Pokémon"
          [value]="preferences.searchTerm()"
          (input)="onSearch($event)" />
-@for (pokemon of pokemonList(); track pokemon.id; let isEven = $even, total = $count;){
-  @if($first){
-    <h2 class="count">Showing {{ $count }} Pokemon</h2>
+
+  @if (total() > 0){
+    <h2 class="count">Showing {{ total() }} Pokemon</h2>
   }
+<div class="card-grid">
+  @for (pokemon of pagedPokemon(); track pokemon.id; let isEven = $even){
   <app-pokemon-list-item
     [pokemon]="pokemon"
     highlightColor="#1F2937"
@@ -24,6 +26,15 @@
 }@empty{
   <p>No Pokemon found.</p>
 }
+</div>
+  <mat-paginator
+    [length]="total()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5, 10, 20]"
+    [showFirstLastButtons]="true"
+    (page)="onPage($event)"
+    aria-label="Select page of Pokemon" />
 </div>
 <div>
   <h1>{{ activeCount() }} Active Pokemon</h1>
