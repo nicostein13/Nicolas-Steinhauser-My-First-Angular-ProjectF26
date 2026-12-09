@@ -8,9 +8,14 @@ import {StatusLabelPipe} from '../pipes/status-label-pipe';
 import {TypeLabelPipe} from '../pipes/type-label-pipe';
 import { Highlight } from '../directives/highlight';
 import {Confirm} from '../directives/confirm';
+import {MatCard, MatCardModule} from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink, Highlight, TitleCasePipe, UpperCasePipe, SlicePipe, DecimalPipe, StatusLabelPipe, TypeLabelPipe, Confirm],
+  imports: [RouterLink, Highlight, TitleCasePipe, UpperCasePipe, SlicePipe, DecimalPipe, StatusLabelPipe, TypeLabelPipe, Confirm,
+            MatCardModule, MatChipsModule, MatButtonModule, MatIconModule],
   selector: 'app-pokemon-list-item',
   hostDirectives: [
     { directive: Highlight, inputs: ['appHighlight: highlightColor'] },

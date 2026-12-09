@@ -1,12 +1,18 @@
-@if (isLoading()){
-  <span class="loading">Loading...</span>
-}
-<nav>
-  <a routerLink="/pokemon">Pokemon</a>
-  <a routerLink="/add">Add Pokemon</a>
-  <a routerLink="/saved">Saved</a>
+<mat-toolbar>
+  <span class ="title">PokeDex</span>
+  <span class ="spacer"></span>
 
-  <button (click)="guardService.toggle()">
+  <a matButton routerLink="/pokemon" routerLinkActive="active">Pokemon</a>
+  <a matButton routerLink="/add" routerLinkActive="active">Add Pokemon</a>
+  <a matButton routerLink="/saved" routerLinkActive="active">Saved</a>
+
+  <button matButton="tonal" (click)="guardService.toggle()">
+    <mat-icon>{{ guardService.guardEnabled() ? 'lock' : 'lock_open' }}</mat-icon>
     {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
   </button>
-</nav>
+</mat-toolbar>
+
+@if (isLoading()){
+  <mat-progress-bar mode="indeterminate"/>
+}
+

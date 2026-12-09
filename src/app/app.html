@@ -1,7 +1,9 @@
 @if (errorMessage()){
   <div class="error-banner">
     <span>{{ errorMessage() }}</span>
-    <button type="button" (click)="dismiss()">Dismiss</button>
+    <button matIconButton aria-label="Dismiss error Message" (click)="dismiss()">
+      <mat-icon>close</mat-icon>
+    </button>
   </div>
 }
 <app-navbar/>

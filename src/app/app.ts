@@ -4,9 +4,11 @@ import Pokemon from './shared/model/pokemon';
 import { PokemonList } from './pokemon-list/pokemon-list';
 import { Navbar } from './navbar/navbar';
 import {ErrorService} from './services/error';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [RouterOutlet, Navbar],
+  imports: [RouterOutlet, Navbar, MatIconModule, MatButtonModule],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -14,6 +16,10 @@ import {ErrorService} from './services/error';
 export class App {
   private errorService = inject(ErrorService);
   errorMessage = this.errorService.message;
+
+  constructor() {
+    inject(MatIconRegistry).setDefaultFontSetClass('material-symbols-outlined');
+  }
 
   dismiss(): void{
     this.errorService.clear();

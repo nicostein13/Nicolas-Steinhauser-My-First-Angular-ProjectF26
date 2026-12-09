@@ -1,16 +1,21 @@
-<div class="pokemon-card">
 
-  <a [routerLink]="['/pokemon', pokemon().id]">
-   <p appHighlight="#D6E4FF">{{ pokemon().name | titlecase }}</p>
-  </a>
-  <img src="{{ pokemon().image }}" width="120" height="120">
-  <p>Passive: {{ pokemon().passive | slice:0:20 | titlecase }}</p>
+<mat-card appearance="outlined" class="pokemon-card">
+  <mat-card-content>
+    <mat-card-title>
+      <a [routerLink]="['/pokemon', pokemon().id]">
+       <span appHighlight="#D6E4FF">{{ pokemon().name | titlecase }}</span>
+      </a>
+    </mat-card-title>
+    <img [src]="pokemon().image" [alt]="pokemon().name" width="120" height="120">
+    <p>Passive: {{ pokemon().passive | slice:0:20 | titlecase }}</p>
 
-  @if(pokemon().secondaryType){
-   <p>Types: {{ pokemon().primaryType | typeLabel }}, {{ pokemon().secondaryType | typeLabel}}</p>
-  }@else{
-    <p>Type: {{ pokemon().primaryType | typeLabel }}</p>
-  }
+   <mat-chip-set aria-label="Pokemon types">
+     <mat-chip>{{ pokemon().primaryType | typeLabel }}</mat-chip>
+     @if (pokemon().secondaryType){
+       <mat-chip>{{ pokemon().secondaryType | typeLabel }}</mat-chip>
+     }
+   </mat-chip-set>
+
 
   @switch (pokemon().status){
     @case ('active') {
@@ -26,17 +31,25 @@
       <span class="defaultstatus">Other</span>
     }
   }
-  <button [routerLink]="['/pokemon/edit', pokemon().id]">Edit</button>
-  <button type="button"
-          appConfirm="Remove this Pokemon?"
-          (confirmed)="onRemove()">Remove</button>
-  @if (!expanded) {
-    <button class="expand" type="button" (click)="toggle()">Expand</button>
-  }@else{
+
+   @if(expanded){
     <p>Region: {{ pokemon().region }}</p>
     <p>Height: {{ pokemon().height | number:'1.0-1' }}m</p>
     <p>Weight: {{ pokemon().weight | number:'1.0-1' }}kg</p>
     <button class="expand" type="button" (click)="toggle()">Close</button>
   }
-</div>
+ </mat-card-content>
+
+  <mat-card-actions>
+    <a matButton="outlined" [routerLink]="['/pokemon/edit', pokemon().id]">Edit</a>
+    <button matButton type="button"
+            appConfirm="Remove this Pokemon?"
+            (confirmed)="onRemove()">Remove</button>
+    <button matButton type="button" (click)="toggle()">
+      <mat-icon>{{ expanded ? 'expanded_less' : 'expanded_more' }}</mat-icon>
+      {{ expanded ? 'Close' : 'Expand' }}
+    </button>
+  </mat-card-actions>
+</mat-card>
+
 
