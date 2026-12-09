@@ -1,11 +1,11 @@
-@if (errorMessage()){
+@if (errorMessage()) {
   <div class="error-banner">
     <span>{{ errorMessage() }}</span>
-    <button matIconButton aria-label="Dismiss error Message" (click)="dismiss()">
+    <button matIconButton aria-label="Dismiss error message" (click)="dismiss()">
       <mat-icon>close</mat-icon>
     </button>
   </div>
 }
-<app-navbar/>
-<router-outlet/>
-
+<app-navbar>
+  <router-outlet/>
+</app-navbar>

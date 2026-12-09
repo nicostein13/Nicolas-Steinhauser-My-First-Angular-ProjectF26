@@ -7,6 +7,18 @@ nav {
   background-color: var(--mat-sys-primary-container);
 }
 
+:host {
+  display: block;
+}
+
+mat-sidenav-container {
+  min-height: 100vh;
+}
+
+mat-sidenav {
+  width: 240px;
+}
+
 .title{
   margin-left: 8px;
 }

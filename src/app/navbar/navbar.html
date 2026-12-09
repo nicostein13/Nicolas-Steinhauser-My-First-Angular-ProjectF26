@@ -1,18 +1,41 @@
-<mat-toolbar>
-  <span class ="title">PokeDex</span>
-  <span class ="spacer"></span>
+<mat-sidenav-container>
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list (click)="drawer.close()">
+      <a mat-list-item routerLink="/pokemon" routerLinkActive="active">Pokemon</a>
+      <a mat-list-item routerLink="/add" routerLinkActive="active">Add Pokemon</a>
+      <a mat-list-item routerLink="/saved" routerLinkActive="active">Saved</a>
+      <button mat-list-item (click)="guardService.toggle()">
+        {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+      </button>
+    </mat-nav-list>
+  </mat-sidenav>
 
-  <a matButton routerLink="/pokemon" routerLinkActive="active">Pokemon</a>
-  <a matButton routerLink="/add" routerLinkActive="active">Add Pokemon</a>
-  <a matButton routerLink="/saved" routerLinkActive="active">Saved</a>
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+        <button matIconButton aria-label="Open navigation menu" (click)="drawer.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span class="title">PokeDex</span>
+      <span class="spacer"></span>
 
-  <button matButton="tonal" (click)="guardService.toggle()">
-    <mat-icon>{{ guardService.guardEnabled() ? 'lock' : 'lock_open' }}</mat-icon>
-    {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
-  </button>
-</mat-toolbar>
+      @if (!isHandset()) {
+        <a matButton routerLink="/pokemon" routerLinkActive="active">Pokemon</a>
+        <a matButton routerLink="/add" routerLinkActive="active">Add Pokemon</a>
+        <a matButton routerLink="/saved" routerLinkActive="active">Saved</a>
 
-@if (isLoading()){
-  <mat-progress-bar mode="indeterminate"/>
-}
+        <button matButton="tonal" (click)="guardService.toggle()">
+          <mat-icon>{{ guardService.guardEnabled() ? 'lock' : 'lock_open' }}</mat-icon>
+          {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+        </button>
+      }
+    </mat-toolbar>
 
+    @if (isLoading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+
+    <ng-content />
+  </mat-sidenav-content>
+</mat-sidenav-container>
