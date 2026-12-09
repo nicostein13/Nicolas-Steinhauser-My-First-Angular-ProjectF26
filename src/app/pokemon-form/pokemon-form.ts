@@ -1,7 +1,12 @@
 import {afterNextRender, Component, ElementRef, inject, input, OnInit, viewChild} from '@angular/core';
 import {ReactiveFormsModule, FormBuilder, Validators, AbstractControl} from '@angular/forms';
 import { PokemonService } from '../services/pokemon';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import {MatFormField, MatLabel} from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 export function capitalizedValidator(control: AbstractControl){
   const value: string = control.value;
@@ -23,7 +28,7 @@ export function differentTypesValidator(group: AbstractControl){
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatSelectModule, MatFormFieldModule, MatInputModule, MatFormField, MatLabel, RouterLink],
   selector: 'app-pokemon-form',
   styleUrl: './pokemon-form.css',
   templateUrl: './pokemon-form.html',
@@ -31,6 +36,9 @@ export function differentTypesValidator(group: AbstractControl){
 export class PokemonForm implements OnInit{
 
   private fb = inject(FormBuilder);
+
+  types = ['Normal', 'Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Fighting', 'Poison', 'Ground',
+    'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
 
   pokemonForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(3), capitalizedValidator]],

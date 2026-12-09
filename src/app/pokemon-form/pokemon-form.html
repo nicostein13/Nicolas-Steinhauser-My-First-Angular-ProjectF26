@@ -1,38 +1,66 @@
 <h2>{{ id() ? 'Edit Pokemon' : 'Add Pokemon' }}</h2>
 <form [formGroup]="pokemonForm" (ngSubmit)="onSubmit()">
-  <input #firstField formControlName="name" placeholder="Name"/>
-  @if (pokemonForm.controls.name.touched && pokemonForm.controls.name.invalid){
-    @if(pokemonForm.controls.name.hasError('required')){
-    <p class="error">A name is required</p>
-    }
-    @if(pokemonForm.controls.name.hasError('minlength')){
-      <p class="error">Name must be at least 3 characters</p>
-    }
-    @if(pokemonForm.controls.name.hasError('notCapitalized')){
-      <p class="error">Name must start with a capital letter.</p>
-    }
+
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput #firstField formControlName="name"/>
+    <mat-hint>Start with a capital letter</mat-hint>
+      @if(pokemonForm.controls.name.hasError('required')){
+        <mat-error>A name is required</mat-error>
+      }
+      @else if(pokemonForm.controls.name.hasError('minlength')){
+        <mat-error>Name must be at least 3 characters</mat-error>
+      }
+      @else if(pokemonForm.controls.name.hasError('notCapitalized')){
+        <mat-error>Name must start with a capital letter</mat-error>
+      }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Passive</mat-label>
+    <input matInput formControlName="passive"/>
+    @if(pokemonForm.controls.passive.hasError('required')){
+    <mat-error>Passive is required</mat-error>
   }
-  <input formControlName="passive" placeholder="Passive">
-  @if(pokemonForm.controls.passive.touched && pokemonForm.controls.passive.hasError('required')){
-    <p class="error">Passive Type is required.</p>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Primary Type</mat-label>
+    <mat-select formControlName="primaryType">
+      @for (t of types; track t){
+        <mat-option [value]="t">{{ t }}</mat-option>
+      }
+    </mat-select>
+  @if(pokemonForm.controls.primaryType.hasError('required')){
+    <mat-error>Primary type is required</mat-error>
   }
-  <input formControlName="primaryType" placeholder="PrimaryType"/>
-  @if(pokemonForm.controls.primaryType.touched && pokemonForm.controls.primaryType.hasError('required')){
-    <p class="error">Primary Type is required.</p>
-  }
-  <input formControlName="secondaryType" placeholder="SecondaryType"/>
-  <input formControlName="region" placeholder="Region"/>
-  @if(pokemonForm.controls.region.touched && pokemonForm.controls.region.hasError('required')){
-    <p class="error">Region Type is required.</p>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Secondary Type</mat-label>
+    <mat-select formControlName="secondaryType">
+      <mat-option value="">None</mat-option>
+      @for (t of types; track t){
+        <mat-option [value]="t">{{ t }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  @if(pokemonForm.hasError('sameTypes')){
+    <mat-error>Primary and secondary type can't be the same</mat-error>
   }
 
-  @if(pokemonForm.hasError('sameTypes')
-    && pokemonForm.controls.primaryType.touched
-    && pokemonForm.controls.secondaryType.touched){
-    <p class="error">Primary and secondary type can't be the same</p>
+  <mat-form-field appearance="outline">
+    <mat-label>Region</mat-label>
+    <input matInput formControlName="region"/>
+  @if(pokemonForm.controls.region.hasError('required')){
+    <mat-error>Region is required.</mat-error>
   }
+  </mat-form-field>
 
-  <button type="submit" [disabled]="pokemonForm.invalid">
-    {{ id() ? 'Save Changes' : 'Add Pokemon' }}
-  </button>
+  <div class="actions">
+    <a matButton="outlined" routerLink="/pokemon">Cancel</a>
+    <button matButton="filled" type="submit" [disabled]="pokemonForm.invalid">
+      {{ id() ? 'Save Changes' : 'Add Pokemon' }}
+    </button>
+  </div>
 </form>
