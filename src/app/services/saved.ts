@@ -1,10 +1,12 @@
-import {effect, Service, signal} from '@angular/core';
+import {effect, inject, Service, signal} from '@angular/core';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 @Service()
 export class Saved {
   private storageKey = 'pokemon'
   private saved = signal<number[]>(this.load());
   savedIds = this.saved.asReadonly();
+  private snackBar = inject(MatSnackBar);
 
   constructor(){
     effect(() =>{
@@ -14,8 +16,10 @@ export class Saved {
   }
 
   toggle(id: number){
+    const wasSaved = this.isSaved(id);
     this.saved.update(ids =>
-    ids.includes(id) ? ids.filter(x => x!== id) : [...ids, id]);
+      ids.includes(id) ? ids.filter(x => x!== id) : [...ids, id]);
+    this.snackBar.open(wasSaved ? 'Pokemon unsaved' : 'Pokemon saved', 'OK', {duration: 2000});
   }
 
   isSaved(id: number): boolean{

@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 export function capitalizedValidator(control: AbstractControl){
   const value: string = control.value;
@@ -36,6 +37,8 @@ export function differentTypesValidator(group: AbstractControl){
 export class PokemonForm implements OnInit{
 
   private fb = inject(FormBuilder);
+
+  private snackBar = inject(MatSnackBar);
 
   types = ['Normal', 'Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Fighting', 'Poison', 'Ground',
     'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy'];
@@ -70,6 +73,7 @@ export class PokemonForm implements OnInit{
     if (this.id()) {
       const pokemon = this.service.pokemonList().find(p => p.id === Number(this.id()));
       this.service.updatePokemon({...pokemon!, ...value});
+      this.snackBar.open('Pokemon updated', 'OK', { duration: 2000 });
     } else {
       this.service.addPokemon({
         height: 0,
@@ -78,6 +82,8 @@ export class PokemonForm implements OnInit{
         weight: 0,
         id: Date.now(), ...value
       });
+      this.snackBar.open('Pokemon added', 'OK', { duration: 2000 });
+
     }
     this.pokemonForm.reset({name: '', passive: '', primaryType: '', secondaryType: '', region: ''});
     this.router.navigate(['/pokemon']);

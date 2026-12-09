@@ -6,6 +6,7 @@ import { PokemonService } from '../services/pokemon';
 import {RouterLink} from '@angular/router';
 import {Preferences} from '../services/preferences';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import {MatSnackBar} from '@angular/material/snack-bar';
 
 
 
@@ -22,6 +23,8 @@ export class PokemonList {
   private PokemonService = inject(PokemonService);
 
   protected preferences = inject(Preferences);
+
+  private snackBar = inject(MatSnackBar);
 
   pokemonList = computed(() => {
     const term = this.preferences.searchTerm().trim().toLowerCase();
@@ -55,6 +58,7 @@ export class PokemonList {
 
   onRemove(id: number){
     this.PokemonService.removePokemon(id);
+    this.snackBar.open('Pokemon removed', 'OK', { duration: 2000 });
   }
   onSearch(event: Event) {
     this.preferences.searchTerm.set((event.target as HTMLInputElement).value);
