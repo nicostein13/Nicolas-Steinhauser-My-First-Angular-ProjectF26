@@ -62,4 +62,9 @@ I choose this red because it's the red of the PokeBall and that fits the theme v
 
 I used client-side because my app load the full Pokemon list once and then adds, edits, removes and searches Pokemon locally.
 
+### Responsive navigation
+
+<img width="1919" height="914" alt="image" src="https://github.com/user-attachments/assets/5ab0ec06-b510-44f1-b175-9d0ec639953c" />
+
+<img width="493" height="841" alt="image" src="https://github.com/user-attachments/assets/926f50a2-2a54-4abb-a98a-83c5079d243c" />
 
