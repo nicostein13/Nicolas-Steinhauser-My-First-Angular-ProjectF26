@@ -3,7 +3,7 @@
   flex-direction: column;
   align-items: center;
   border: 2px black solid;
-  background-color: lightgrey;
+  background-color: var(--mat-sys-primary-container);
   width: 300px;
   padding: 0px;
   margin: 10px;
