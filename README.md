@@ -39,3 +39,9 @@ Clicking the back browser back button, the pokemon button and the Add Button all
 ## localStorage
 
 I stored the ids and name of the Pokemon that the user saves and also the last searched term of the user. Passwords should never be stored in localStorage, because any script on the page could read it.
+
+## Angular Material
+
+**Primary Color:** `#EE1515`
+
+I choose this red because it's the red of the PokeBall and that fits the theme very well.
