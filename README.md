@@ -56,7 +56,10 @@ I choose this red because it's the red of the PokeBall and that fits the theme v
 | mat-progress-bar | Shows before Pokemon are loading |
 | mat-card | Pokemon list item | 
 | mat-chip-set | Pokemon types |
+|---|---|
 
 ### Paginator
 
 I used client-side because my app load the full Pokemon list once and then adds, edits, removes and searches Pokemon locally.
+
+
