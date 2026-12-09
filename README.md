@@ -45,3 +45,13 @@ I stored the ids and name of the Pokemon that the user saves and also the last s
 **Primary Color:** `#EE1515`
 
 I choose this red because it's the red of the PokeBall and that fits the theme very well.
+
+### Components
+
+| Component | Where it is used |
+| matButton, matIconButton | Pokemon form (Add Pokemon/Cancel), Navbar, Expand |
+| mat-toolbar | Navbar | 
+| mat-icon | Navbar lock/unlock button |
+| mat-progress-bar | Shows before Pokemon are loading |
+| mat-card | Pokemon list item | 
+| mat-chip-set | Pokemon types |
