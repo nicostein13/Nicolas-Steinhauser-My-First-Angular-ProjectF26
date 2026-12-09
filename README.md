@@ -49,6 +49,7 @@ I choose this red because it's the red of the PokeBall and that fits the theme v
 ### Components
 
 | Component | Where it is used |
+|---|---|
 | matButton, matIconButton | Pokemon form (Add Pokemon/Cancel), Navbar, Expand |
 | mat-toolbar | Navbar | 
 | mat-icon | Navbar lock/unlock button |
